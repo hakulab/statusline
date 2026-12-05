@@ -85,7 +85,7 @@ in
     let
       overlaid = (canaryPkgs.extend self.overlays.default).statusline;
       fallback =
-        if pkgs.stdenv.isLinux then
+        if pkgs.stdenv.hostPlatform.isLinux then
           (pkgs.pkgsMusl.extend self.overlays.default).statusline
         else
           let
