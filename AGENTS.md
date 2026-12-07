@@ -6,7 +6,7 @@
 
 | When the change touches | Read                                                                      |
 | ----------------------- | ------------------------------------------------------------------------- |
-| CI or a workflow        | [devkit's CI guide](https://github.com/hakulab/devkit/blob/v3/docs/ci.md) |
+| CI or a workflow        | [devkit's CI guide](https://github.com/hakulab/devkit/blob/v4/docs/ci.md) |
 | A release               | [RELEASING.md](RELEASING.md)                                              |
 
 ## Code
