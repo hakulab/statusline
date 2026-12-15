@@ -49,7 +49,7 @@
         pkgs:
         (devkit.lib.mkLib pkgs).mkNuApplication {
           pname = "statusline";
-          version = "1.0.0";
+          version = "2.0.0";
           src = ./src;
           runtimeInputs = runtimeInputs pkgs;
           meta = {

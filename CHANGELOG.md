@@ -6,7 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-[Unreleased]: https://github.com/hakulab/claude-statusline/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/hakulab/statusline/compare/v2.0.0...HEAD
+
+## [2.0.0] - 2026-12-15
+
+### Breaking changes
+
+- Rename project, binary (`statusline`), package (`packages.statusline`), Home Manager module (`programs.statusline`), default config path (`$XDG_CONFIG_HOME/statusline/config.toml`), and cache directory (`$XDG_CACHE_HOME/statusline`) from `claude-statusline`; update flake inputs, agent `statusLine.command` settings, and config paths to `hakulab/statusline` ([#11](https://github.com/hakulab/statusline/pull/11))
+- _(nix)_ Rename the Home Manager flake output from `homeModules.default` to `homeManagerModules.default`; update flake imports accordingly ([#13](https://github.com/hakulab/statusline/pull/13))
+
+### Added
+
+- Multi-agent harness registry supporting Claude Code (`claude`) and Antigravity CLI (`agy` / `antigravity`), with stdin auto-detection, `--agent` override, payload normalization, and per-harness `block` segment visibility ([#11](https://github.com/hakulab/statusline/pull/11))
+- Per-harness `ccusage` subcommands (`claude`, `antigravity`) with isolated cache and lock files and validated `--refresh ccusage[:<sub>]` / `ccusage-daily[:<sub>]` targets ([#11](https://github.com/hakulab/statusline/pull/11))
+- Optional `[cost_sources.match].agents` filter to scope external cost providers to specific harnesses ([#11](https://github.com/hakulab/statusline/pull/11))
+
+[2.0.0]: https://github.com/hakulab/statusline/compare/v1.0.0...v2.0.0
 
 ## [1.0.0] - 2026-11-27
 
