@@ -118,10 +118,9 @@ export def fetch-http [
   let header_args = (
     $source_cfg.headers?
     | default {}
-    | transpose key value
-    | each {|entry|
-      let rendered = (render-template ($entry.value | into string) $vars)
-      ["--header" $"($entry.key): ($rendered)"]
+    | items {|key, value|
+      let rendered = (render-template ($value | into string) $vars)
+      ["--header" $"($key): ($rendered)"]
     }
     | flatten
   )
