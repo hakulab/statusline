@@ -84,7 +84,10 @@ const DEFAULT_PRESET = "catppuccin-mocha"
 
 const PRESETS = {
   catppuccin-mocha: {
-    accent: {fg: "#89b4fa", bold: true}
+    accent: {
+      fg: "#89b4fa"
+      bold: true
+    }
     info: {fg: "#94e2d5"}
     success: {fg: "#a6e3a1"}
     warning: {fg: "#f9e2af"}
@@ -94,7 +97,10 @@ const PRESETS = {
     separator: {fg: "#585b70"}
   }
   catppuccin-latte: {
-    accent: {fg: "#1e66f5", bold: true}
+    accent: {
+      fg: "#1e66f5"
+      bold: true
+    }
     info: {fg: "#179299"}
     success: {fg: "#40a02b"}
     warning: {fg: "#df8e1d"}
@@ -104,7 +110,10 @@ const PRESETS = {
     separator: {fg: "#acb0be"}
   }
   ansi: {
-    accent: {fg: "blue", bold: true}
+    accent: {
+      fg: "blue"
+      bold: true
+    }
     info: {fg: "cyan"}
     success: {fg: "green"}
     warning: {fg: "yellow"}
@@ -118,7 +127,10 @@ const PRESETS = {
     info: {}
     success: {}
     warning: {italic: true}
-    error: {bold: true, underlined: true}
+    error: {
+      bold: true
+      underlined: true
+    }
     mode: {bold: true}
     muted: {dim: true}
     separator: {dim: true}
@@ -202,19 +214,19 @@ def compile-slot [style: record]: nothing -> string {
   mut codes: list<string> = []
   for mod in $MODIFIER_CODES {
     if ($style | get -o $mod.name | default false) {
-      $codes = ($codes | append $mod.code)
+      $codes ++= [$mod.code]
     }
   }
   if $style.fg != null {
     let fg_sgr = (parse-color $style.fg "fg").sgr
     if $fg_sgr != null {
-      $codes = ($codes | append $fg_sgr)
+      $codes ++= [$fg_sgr]
     }
   }
   if $style.bg != null {
     let bg_sgr = (parse-color $style.bg "bg").sgr
     if $bg_sgr != null {
-      $codes = ($codes | append $bg_sgr)
+      $codes ++= [$bg_sgr]
     }
   }
 
@@ -328,13 +340,11 @@ export def resolve-theme [
   mut warnings: list<string> = []
 
   if $theme_cfg.invalid_section? != null {
-    $warnings = (
-      $warnings | append $"theme section must be a table, got ($theme_cfg.invalid_section)"
-    )
+    $warnings ++= [$"theme section must be a table, got ($theme_cfg.invalid_section)"]
   }
 
   for key in ($theme_cfg | columns | where $it not-in ["preset" "overrides" "invalid_section"]) {
-    $warnings = ($warnings | append $"unknown theme key '($key)' \(valid: preset, overrides\)")
+    $warnings ++= [$"unknown theme key '($key)' \(valid: preset, overrides\)"]
   }
 
   let raw_preset = ($theme_cfg.preset? | default $DEFAULT_PRESET)
@@ -342,7 +352,7 @@ export def resolve-theme [
     $raw_preset
   } else {
     let valid = ($PRESETS | columns | str join ", ")
-    $warnings = ($warnings | append $"unknown theme preset '($raw_preset)' \(valid: ($valid)\)")
+    $warnings ++= [$"unknown theme preset '($raw_preset)' \(valid: ($valid)\)"]
     $DEFAULT_PRESET
   }
 
@@ -355,16 +365,16 @@ export def resolve-theme [
   let raw_overrides = ($theme_cfg.overrides? | default {})
   let overrides_kind = ($raw_overrides | describe)
   if not ($overrides_kind | str starts-with "record") {
-    $warnings = ($warnings | append $"theme overrides must be a table, got ($overrides_kind)")
+    $warnings ++= [$"theme overrides must be a table, got ($overrides_kind)"]
   } else {
     for entry in ($raw_overrides | transpose key value) {
       if $entry.key not-in $SLOTS {
         let valid = ($SLOTS | str join ", ")
-        $warnings = ($warnings | append $"unknown theme slot '($entry.key)' \(valid: ($valid)\)")
+        $warnings ++= [$"unknown theme slot '($entry.key)' \(valid: ($valid)\)"]
       } else {
         let patched = (patch-slot $entry.key ($palette | get $entry.key) $entry.value)
         if ($patched.warning | is-not-empty) {
-          $warnings = ($warnings | append $patched.warning)
+          $warnings ++= [$patched.warning]
         } else {
           $palette = ($palette | upsert $entry.key $patched.style)
         }
